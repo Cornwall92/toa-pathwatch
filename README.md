@@ -10,20 +10,12 @@ effects of the current path level. Hover over an invocation to read what it does
 
 ## Contents
 
-- [Install and enable](#install-and-enable)
 - [Before each raid](#before-each-raid)
 - [Using the panel](#using-the-panel)
 - [Understanding path levels](#understanding-path-levels)
 - [Settings](#settings)
 - [Troubleshooting](#troubleshooting)
 - [Help and feedback](#help-and-feedback)
-
-## Install and enable
-
-1. Open RuneLite's **Configuration** panel and choose **Plugin Hub**.
-2. Search for **ToA Pathwatch** and install it.
-3. Enable **ToA Pathwatch** in your plugin list.
-4. Open its settings using the cog beside the plugin's name.
 
 ## Before each raid
 
@@ -106,6 +98,8 @@ It does not count attacks, time upcoming mechanics, or provide prayer or tile
 instructions.
 
 ## Settings
+
+Open **ToA Pathwatch** in RuneLite's plugin settings using the cog beside its name.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
