@@ -2,162 +2,146 @@
 
 ![ToA Pathwatch](icon.png)
 
-Version 0.1.6 — reliable path-level reads independent of HUD visibility.
+**Author: Corndwell**
 
-A movable RuneLite panel showing the current ToA boss's selected invocations,
-active path-levelling invocations, and a static explanation of that path level's effects.
-Hold **Alt** and drag the panel below the boss health display. This version does
-not automatically attach itself to the vanilla health bar or another plugin's overlay.
+ToA Pathwatch is a movable reference panel for Tombs of Amascut. It shows the
+current boss's selected invocations, active path-levelling invocations, and the
+effects of the current path level. Hover over an invocation to read what it does.
 
-## Use
+## Contents
 
-1. Use JDK 17 (the plugin compiles for Java 11), extract this project and open PowerShell in its folder.
-2. Build: `.\gradlew.bat clean build`
-3. Launch the development client: `.\gradlew.bat run`
-4. Enable **ToA Pathwatch** in RuneLite.
-5. In the raid lobby, open **your current party's Invocations tab** before entering
-   each raid. Check the Pathwatch panel says **Captured … invocations. Raid level: …**
-   and matches the party screen. After loading a preset, wait for that confirmation
-   to update. If you enabled the plugin with the screen already open, close and reopen it.
-6. Enter a boss room, then Alt-drag the reference panel into position. Width and
-   optional general invocations/puzzle-room display are configurable.
-7. Hover over an invocation to read its effects. **Invocation hover descriptions**
-   is enabled by default; turn it off to disable tooltips. Turn off **Show invocations**
-   to hide the entire invocation section while keeping the boss/path title and path effects.
-   These display settings do not stop invocation capture or the lobby capture confirmation.
-8. **Hover popup opacity (%)** defaults to **100** (solid). **Main panel opacity (%)**
-   defaults to **-1**, keeping your existing RuneLite background opacity. Set either
-   to **0–100** for independent transparency control: 0 is transparent and 100 is solid.
-   Text stays fully visible and changes take effect immediately. Both backgrounds keep
-   your RuneLite background colour.
+- [Install and enable](#install-and-enable)
+- [Before each raid](#before-each-raid)
+- [Using the panel](#using-the-panel)
+- [Understanding path levels](#understanding-path-levels)
+- [Settings](#settings)
+- [Troubleshooting](#troubleshooting)
+- [Help and feedback](#help-and-feedback)
 
-For Jagex accounts, follow the official login guide:
-https://github.com/runelite/runelite/wiki/Using-Jagex-Accounts
-Keep any exported credentials on your own computer.
+## Install and enable
 
-The initial Plugin Hub submission was merged in
-[PR #20523](https://github.com/runelite/plugin-hub/pull/20523). Source updates need
-a separate Hub manifest update before RuneLite distributes them. Copying a JAR
-into ordinary RuneLite folders does not install it as a Hub plugin.
+1. Open RuneLite's **Configuration** panel and choose **Plugin Hub**.
+2. Search for **ToA Pathwatch** and install it.
+3. Enable **ToA Pathwatch** in your plugin list.
+4. Open its settings using the cog beside the plugin's name.
 
-## Changes in 0.1.6
+## Before each raid
 
-- Reads each boss's path level directly from the same game value used to draw the
-  native HUD, rather than parsing the shared HUD text. Hidden or unavailable HUD
-  widgets no longer prevent path-level reads.
-- Requires the server's current path to match the detected room during transitions,
-  preventing a previous room's level from being shown for the next boss.
-- Accepts path levels 0–6 and refreshes on game ticks, independently of invocation
-  capture. Wardens still have no separate path level.
+The plugin needs to see **your current party's Invocations tab in the raid lobby**
+before you enter. This applies to solo players, party leaders, and party members.
 
-## Changes in 0.1.5
+1. Join or create your party and choose your invocations or load your preset.
+2. Open your party's **Invocations** tab.
+3. Check the Pathwatch panel says **Captured … invocations. Raid level: …** and
+   that the count and raid level match your party screen.
+4. If you change invocations or load a different preset, wait for that confirmation
+   to update before entering. Reopen the tab if you made changes while it was closed.
+5. Enter the raid. The captured selection is used for that raid.
 
-- Makes invocation hover popups opaque by default for easier reading.
-- Adds independent background opacity controls for the main panel and hover popups.
-  The main panel keeps its existing RuneLite opacity by default, including custom settings.
-- Uses a tooltip component with its own background so RuneLite's global transparency
-  does not override the popup setting. Tooltip positioning and font settings are preserved.
+Repeat these steps for each new raid or after changing parties. Presets are read
+from the party's selected invocations; there is no separate preset file to import.
+If you enable Pathwatch while the tab is already open, close and reopen it.
 
-## Changes in 0.1.4
+## Using the panel
 
-- Adds static effect descriptions for all 44 invocations, shown when hovering over
-  a displayed invocation row. Long descriptions wrap in a standard RuneLite tooltip.
-- Adds **Invocation hover descriptions** and **Show invocations**, both enabled by
-  default. Existing boss/path filtering and optional raid-point labels are preserved.
-- Uses the rendered row bounds so hover targets follow moved panels and wrapped names.
-- Automated rendering checks cover hover targeting and display toggles; live checks
-  for this release remain pending.
+The reference appears in the rooms for **Kephri, Zebak, Akkha, Ba-Ba, and the
+Wardens**. Puzzle-room display is optional. The lobby capture confirmation appears
+while your party screen is open.
 
-## Changes in 0.1.3
+### Move and size the panel
 
-- Reads the complete selection from the game script that builds the party screen,
-  independent of widget colours, hover styling, or other plugins' preset highlighting.
-- Accepts only your current party (leader or member), with a matching invocation
-  count and raid score. Unknown selection bits remain uncaptured.
-- Preserves a successful capture through transient widgets and controller updates
-  during raid entry; confirmed lobby party changes and raid exits still clear it.
-- Shows a lobby capture confirmation before entering, including the invocation
-  count and raid level. A new server-confirmed preset replaces the entire selection.
-- Adds script-input and plugin-event integration regressions. Live confirmation
-  of this release remains pending; automated tests do not establish gameplay success.
+Hold **Alt** and drag the panel to your preferred position, such as below the boss
+health display. It does not attach automatically to a health bar. Change **Panel
+width** in the plugin settings to adjust its width; its height fits the contents.
 
-## Changes in 0.1.2
+### Read the invocation list
 
-- Replaces the square emblem with the invocation tablet artwork: four boss symbols
-  and a path-level chevron, exported as a transparent 48 × 72 px Plugin Hub icon.
+By default, **Active invocations** lists the current boss's selected invocations
+and any selected path-levelling invocations. Enable **Other raid invocations** to
+include general raid-wide selections as well.
 
-## Changes in 0.1.1
+Hover over a displayed invocation to read its effect description. Enable
+**Invocation raid points** to show its contribution to raid level beside its name.
 
-- Corrects the active-label colour used to capture a party member's selections.
-- Parses the party heading's invocation count, for example `Raid Level: 250 (16)`.
-- Validates the leader's selection handler and rejects unknown fallback colours.
-- Adds regression cases based on the current game scripts, including preset replacement.
+- **None relevant enabled.** means a selection was captured, but no enabled
+  invocations match the current display filters. A raid with no invocations is supported.
+- **Not captured.** means the plugin does not have a confirmed selection for this
+  raid. It does not mean that the raid has no invocations.
 
-## Behaviour and limits
+Turn off **Show invocations** if you only want the boss/path heading and path
+effects. This does not stop capture or hide the lobby capture confirmation.
 
-- Contains all 44 invocation names and their UI positions/raid points.
-- By default lists current-boss and path-levelling invocations. Other raid-wide
-  selections can be enabled in configuration.
-- Reads selections supplied to the visible current-party interface and freezes a fresh capture
-  for that raid. A complete zero-invocation selection is supported.
-- Preset loads replace the whole observed selection, including invocations that
-  were switched off. Preset names/files are not needed. Reopen the party tab after
-  changes made while it was closed.
-- Missing/partial data produces **Not captured**, rather than a misleading empty list.
-- Enabling the plugin after entering a raid, logging out, or hopping clears the
-  invocation capture. Path effects can still be shown from the current path's game values.
-- Reads path level separately from each boss's game value. HP/damage bonuses are path-only multipliers, not
-  final damage predictions or total raid/team scaling.
-- Levels 2 and 4 change mechanic tiers. Levels 5 and 6 only increase the displayed
-  path scaling; they do not add another mechanic tier.
-- No attack countdowns, live mechanic counters, prayer instructions, or tile indicators.
-- Wardens show their selected invocations and have no invented independent path level.
-  Phantom-specific inherited effects are outside this version's scope.
+### Read path effects
 
-## Verification
+The heading shows the boss and its current path level, for example **Akkha - Path
+2**. Below it, **Path effects** explains the additional mechanics for that level.
+The optional HP/damage line shows the increase from path level only.
 
-Build with Gradle 8.10 and JDK 17; the compiler targets Java `--release 11`.
-The GitHub Actions build reports the checks for each published source commit.
+The path level is read independently of invocation capture and continues to work
+when the native ToA HUD is hidden. During room transitions, **Path ?** and
+**Waiting for path level.** can appear until the current path is available.
 
-Automated checks cover the invocation catalogue and path scaling, complete/partial
-party-script parsing, leader and non-leader reads, preset replacement, raid entry,
-room-loading gaps, exit/reset, and late raid-level updates. The GitHub Actions
-workflow runs the Gradle build and tests for pushes and pull requests.
+Wardens display their selected invocations and **No separate Warden path level.**
+They do not have an independent path level in this panel. Inherited phantom effects
+are not listed.
 
-The 0.1.3 reader fixtures follow RuneLite's current game-script dump (revision 242),
-including independent literal selection masks across the 31-bit word boundary.
-The event tests cover capture through raid entry, controller updates, foreign parties,
-preset replacement, and transient/unloaded widgets. A user reported capture still
-failing after 0.1.1/0.1.2; the replacement reader needs the in-game checks below.
+## Understanding path levels
 
-## In-game acceptance checklist
+Path level and overall raid level are different. The following values are the
+**path-only HP/damage increases** shown by this plugin, not the total scaling from
+raid level, team size, or other effects.
 
-- Confirm the main panel looks unchanged at its default opacity and hover popups are solid.
-- Adjust each opacity separately to 0, 50 and 100; the other window and text should remain unchanged.
-- Reset main opacity to -1 and check it follows RuneLite's background setting, including in the lobby.
-- Hover over boss, path, and optionally raid-wide invocations: each shows its own effects.
-- Toggle **Invocation hover descriptions** off/on; tooltips stop/return immediately.
-- Toggle **Show invocations** off/on; the whole section hides/returns and path effects remain.
-- Alt-drag the panel and try minimum width with raid points enabled; hover still follows each row.
-- Solo leader: open the invocation tab, confirm **Captured** with the correct count/score
-  before entry, then enter each boss and compare the listed names.
-- Load preset A, then B (including two with equal scores), open the current party
-  invocation tab and enter. Confirm only B is shown. Repeat after manual edits.
-- Non-leader: join a party, open its invocation tab and repeat. Test with the
-  rewards sidebar both shown and hidden, and with the cursor over an invocation.
-- Zero raid level: verify **None relevant enabled**, rather than a missing capture.
-- Walk the Path: compare the panel's path level with the game's HUD after room changes.
-- Hide the native ToA HUD and verify the path level continues to display and update.
-- Move between paths with different levels: no previous path's value should appear under the new boss.
-- Check path levels 0/1, 2/3 and 4/5/6, especially Akkha's 4/5/6 sequence lengths.
-- Change selections between consecutive raids and confirm no previous raid's list remains.
-- Disable/re-enable, logout/reconnect, hop worlds, and enable mid-raid: no stale selections.
-- Try fixed/resizable/stretched mode and Alt-drag below the health bar.
+| Path level | Path HP/damage increase | Mechanic reference |
+| --- | --- | --- |
+| 0 | 0% | No level-2/4 upgrades |
+| 1 | 8% | No level-2/4 upgrades |
+| 2 | 13% | First mechanic upgrades |
+| 3 | 18% | Same mechanic tier as level 2 |
+| 4 | 23% | Second mechanic upgrades |
+| 5 | 28% | Same mechanic tier as level 4 |
+| 6 | 33% | Same mechanic tier as level 4 |
 
-## Publication
+The panel is a reference for the selected invocations and path-level effects.
+It does not count attacks, time upcoming mechanics, or provide prayer or tile
+instructions.
 
-The original reference panel was accepted in the initial Hub submission linked
-above. Updates remain subject to maintainer review; merge status does not establish
-that a particular build has reached the client or that gameplay has been verified.
+## Settings
 
-See **RESEARCH.md** for the full name list, exact API mappings, sources, and uncertainties.
+| Setting | Default | What it does |
+| --- | --- | --- |
+| **Show invocations** | On | Shows the active invocation section. The boss/path heading and path effects remain when it is off. |
+| **Invocation hover descriptions** | On | Shows effect descriptions when hovering over a displayed invocation. |
+| **Other raid invocations** | Off | Includes general raid-wide invocations alongside current-boss and path selections. |
+| **Show in puzzle rooms** | Off | Also displays the path reference in each path's puzzle room. |
+| **Show path stat increase** | On | Displays the additional HP/damage percentage from path level. |
+| **Invocation raid points** | Off | Adds each invocation's raid-level contribution beside its name. |
+| **Panel width** | 260 | Sets the panel width, from 180 to 450 pixels. |
+| **Main panel opacity (%)** | -1 | Uses RuneLite's existing background opacity at -1. Choose 0–100 to override it for this panel. |
+| **Hover popup opacity (%)** | 100 | Sets the invocation tooltip background opacity, from 0 to 100. |
+
+For opacity, **0 is transparent** and **100 is solid**. The main panel and hover
+popup can be adjusted independently, and changes take effect immediately. Both
+use RuneLite's overlay background colour; text remains fully visible.
+
+## Troubleshooting
+
+| Problem | What to check |
+| --- | --- |
+| **Not captured** in a boss room | Open your own party's Invocations tab and confirm the capture before entering your next raid. Enabling the plugin mid-raid cannot recover a missed lobby capture. |
+| Capture does not update after loading a preset | Reopen your current party's Invocations tab and wait for **Captured …** with the correct count and raid level before entering. |
+| **Waiting for the party's updated selection** | Allow the party screen to finish updating. If the message remains, close and reopen the Invocations tab. |
+| **Party changed** | Reopen the new party's Invocations tab to capture its selection. |
+| Invocations disappear after logging out, hopping, or toggling the plugin | These actions clear the capture. Capture the selection again in the lobby before the next raid. |
+| No panel is visible | Check that the plugin is enabled and you are in a supported boss room. For puzzle rooms, enable **Show in puzzle rooms**. In the lobby, open your party screen. |
+| Some invocations are missing from the list | Only the current boss and path invocations are shown by default. Enable **Other raid invocations** for general selections. Other bosses' invocations are not listed in the current room. |
+| Hover descriptions do not appear | Enable both **Show invocations** and **Invocation hover descriptions**, then hover over a displayed invocation row. Close any open right-click menu. |
+| Hover descriptions are hard to read | Set **Hover popup opacity (%)** to **100** for a solid background. |
+| **Path ?** remains visible | Wait for the room transition to finish. If it persists, include the boss, displayed game path level, and a screenshot in a bug report. |
+
+## Help and feedback
+
+Report a problem or request a feature in the
+[ToA Pathwatch issue tracker](https://github.com/Cornwall92/toa-pathwatch/issues).
+For capture problems, include whether you were the leader or a party member, the
+lobby capture message, and whether you had changed presets or re-enabled the plugin.
+For display problems, include the room, relevant settings, and a screenshot.
